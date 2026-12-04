@@ -1,0 +1,25 @@
+# Render blueprint for the FastAPI backend.
+# In Render: New > Blueprint > connect this repo. Then set GEMINI_API_KEY
+# in the service's Environment tab (never in this file).
+services:
+  - type: web
+    name: resumealign-api
+    env: python
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "5"
+      - key: ALLOWED_ORIGINS
+        # Replace with your Vercel URL after deploying the frontend.
+        value: http://localhost:3000
+      - key: GEMINI_API_KEY
+        sync: false
